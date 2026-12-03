@@ -104,6 +104,28 @@ void S3D_DrawMesh(S3D_Renderer* renderer, const S3D_Mesh& mesh, S3D_UniformData 
 
 				// Lab 5: Add depth test here!
 
+				//Vector3 ndc0 = v0.position;
+				//Vector3 ndc1 = v1.position;
+				//Vector3 ndc2 = v2.position;
+
+				float bufferx = v0.ndc.z * bc.x;
+				float buffery = v1.ndc.z * bc.y;
+				float bufferz = v2.ndc.z * bc.z;
+
+				float depth = bufferx + buffery + bufferz;
+
+				if (depth > S3D_GetPixelDepth(renderer->depth_buffer, x, y))
+				{
+					
+					//S3D_SetPixelDepth(renderer->depth_buffer, x, y, depth);
+					continue;
+				}
+				else
+				{
+					S3D_SetPixelDepth(renderer->depth_buffer, x, y, depth);
+					
+				}
+
 				Vector3 position = v0.position * bc.x + v1.position * bc.y + v2.position * bc.z;
 				Vector3 normal = v0.position * bc.x + v1.position * bc.y + v2.position * bc.z;
 				position = Vector3Clamp(position, Vector3Zeros, Vector3Ones);
